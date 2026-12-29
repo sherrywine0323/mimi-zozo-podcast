@@ -178,6 +178,7 @@ textarea::placeholder{color:var(--dim)}
         <button data-en="What happens if…" data-zh="如果…会怎样">What happens if…</button>
       </div>
       <textarea id="asktext" rows="3" maxlength="600" aria-label="Your question"></textarea>
+      <button class="btn soft" id="askvoice" type="button" data-en="🎤 Say it instead" data-zh="🎤 用说的">🎤 Say it instead</button>
       <button class="btn" id="asksend" data-en="Send it to the show" data-zh="发送到播客">Send it to the show</button>
       <p class="msg" id="askmsg" role="status"></p>
     </div>
@@ -340,6 +341,24 @@ $("asksend").onclick=async()=>{
     else m.textContent=t("It did not send. Try again.","没发出去，再试一次。");
   }catch(e){m.textContent=t("No connection. Try again in a moment.","没网络，稍后再试。")}
   btn.disabled=false};
+
+
+/* voice input */
+(function(){const btn=$("askvoice");if(!btn)return;
+const SR=window.SpeechRecognition||window.webkitSpeechRecognition;
+if(!SR){btn.style.display="none";return}
+let rec=null,listening=false;
+btn.onclick=()=>{
+  if(listening){rec.stop();return}
+  rec=new SR();rec.lang=zh()?"zh-CN":"en-AU";rec.interimResults=true;rec.continuous=false;
+  const base=$("asktext").value.trim();
+  rec.onresult=e=>{let s="";for(const r of e.results)s+=r[0].transcript;
+    $("asktext").value=(base?base+" ":"")+s;};
+  rec.onend=()=>{listening=false;btn.textContent=t("🎤 Say it instead","🎤 用说的")};
+  rec.onerror=()=>{listening=false;btn.textContent=t("🎤 Say it instead","🎤 用说的");
+    $("askmsg").textContent=t("Voice did not work — typing is fine too.","语音没成功，打字也可以。")};
+  try{rec.start();listening=true;btn.textContent=t("🔴 Listening… tap to stop","🔴 正在听…点一下停止")}catch(e){}
+};})();
 
 /* ---------- SPELLING ---------- */
 const ALL=WEEKS.flatMap(([p,ws],i)=>ws.split(" ").map(w=>({p,w,i}))),SETS=ALL.length/5;
