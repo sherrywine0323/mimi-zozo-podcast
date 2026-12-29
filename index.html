@@ -59,7 +59,7 @@
     <div class="date">29 Dec 2026 · 7:36</div>
     <h3>Mimi Zozo: Two Moon Mysteries</h3>
     <p class="desc">Two moon questions in one episode — why does the moon follow our car, and why does it sometimes look so big?</p>
-    <audio controls preload="none" src="audio/ep2-two-moon-mysteries.mp3"></audio>
+    <audio controls preload="none" data-b64="audio/ep2-two-moon-mysteries.mp3.b64"></audio>
     <div class="word" onclick="sayWord('distance')">
       <div>New word · 新词</div>
       <div class="en">distance · 距离</div>
@@ -73,7 +73,7 @@
     <div class="date">28 Dec 2026 · 6:21</div>
     <h3>Mia and Zoe: The Blue Rings and the Two Coats</h3>
     <p class="desc">A tiny octopus with glowing blue rings, an emperor penguin with two coats of feathers, and a spelling game: rain, train, paint!</p>
-    <audio controls preload="none" src="audio/ep1-blue-rings-two-coats.mp3"></audio>
+    <audio controls preload="none" data-b64="audio/ep1-blue-rings-two-coats.mp3.b64"></audio>
   </article>
 
   <h2>💭 Questions we asked</h2>
@@ -170,6 +170,20 @@ function peek(){
   setTimeout(()=>{if(p.textContent===word.toUpperCase())p.textContent=""},2500);
 }
 startSet();
+</script>
+
+<script>
+document.querySelectorAll("audio[data-b64]").forEach(a=>{
+  a.addEventListener("play",async()=>{
+    if(a.src)return;
+    a.pause();
+    const t=await (await fetch(a.dataset.b64)).text();
+    const bin=atob(t.trim()); const bytes=new Uint8Array(bin.length);
+    for(let i=0;i<bin.length;i++)bytes[i]=bin.charCodeAt(i);
+    a.src=URL.createObjectURL(new Blob([bytes],{type:"audio/mpeg"}));
+    a.play();
+  },{once:false});
+});
 </script>
 </body>
 </html>
