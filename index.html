@@ -236,9 +236,10 @@ footer{color:#fff;text-align:center;padding:40px 16px 44px;font-weight:700}
       </div>
     </div>
     <div style="display:flex;justify-content:center;margin:26px 0 6px"><svg width="170" height="148" aria-hidden="true"><use href="#octo"/></svg></div>
-    <h2 data-en="Already on the show" data-zh="已经播过啦">Already on the show</h2>
-    <p class="sub" data-en="Questions we have answered" data-zh="已经回答过的问题">Questions we have answered</p>
-    <div id="aired"></div>
+    <h2 data-en="Questions we have asked" data-zh="我们问过的问题">Questions we have asked</h2>
+    <p class="sub" data-en="Tap More to see them — answered ones are marked" data-zh="点 More 展开，讲过的会标出来">Tap More to see them — answered ones are marked</p>
+    <div id="aired" hidden></div>
+    <div style="text-align:center;margin:6px 0 14px"><button class="btn soft" id="airedmore" data-en="More" data-zh="展开">More</button></div>
   </div>
   <footer data-en="Made with love for Mia and Zoe" data-zh="为 Mia 和 Zoe 用心制作">Made with love for Mia and Zoe</footer>
 </section>
@@ -260,6 +261,8 @@ const EPISODES=[
   safeZh:"安全提示：蓝环章鱼，只看不摸。如果被咬，马上告诉大人并拨打 000。"}
 ];
 const AIRED=[
+ {en:"Do blue octopuses have brains? How does a rocket ship work?",zh:"蓝环章鱼有大脑吗？火箭是怎么工作的？"},
+ {en:"I want to know about rainbows and weather!",zh:"我想知道彩虹和天气！"},
  {en:"Why does the moon follow our car?",zh:"为什么月亮跟着车走？",ep:"Two Moon Mysteries"},
  {en:"Why does the moon sometimes look so big?",zh:"为什么月亮有时候看起来特别大呢？",ep:"Two Moon Mysteries"}
 ];
@@ -293,8 +296,9 @@ function applyLang(){
   $("asktext").placeholder=t("Type your question here…","在这里写下想知道的…");
   $("epcount").textContent=t(EPISODES.length+" episodes so far","已经有 "+EPISODES.length+" 集啦");
   $("askmsg").textContent="";
-  $("aired").innerHTML=AIRED.map(a=>`<div class="card aired">${icon("star")}<p>${t(a.en,a.zh)}<br><small>${t("Answered in “"+a.ep+"”","在《"+a.ep+"》里聊过啦")}</small></p></div>`).join("");
+  $("aired").innerHTML=AIRED.map(a=>`<div class="card aired">${icon("star")}<p>${t(a.en,a.zh)}<br><small>${a.ep?t("✓ Answered in “"+a.ep+"”","✓ 在《"+a.ep+"》里讲过啦"):t("Coming up on the show","快要播啦")}</small></p></div>`).join("");
 }
+$("airedmore").onclick=()=>{const d=$("aired"),open=d.hidden;d.hidden=!open;$("airedmore").textContent=open?t("Show less","收起"):t("More","展开")};
 for(const l of ["en","zh"])$("lang"+l).onclick=()=>{lang=l;try{localStorage.setItem("mimi-lang",l)}catch(e){}applyLang();showWeek();players.forEach(p=>p())};
 
 /* ---------- EPISODES + PLAYER ---------- */
