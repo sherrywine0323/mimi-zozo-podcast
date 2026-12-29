@@ -160,6 +160,44 @@ footer{text-align:center;color:var(--dim);padding:26px 0 0;font-size:15px}
   <p class="intro" data-en="🎙️ A daily holiday podcast made from the things Mia and Zoe want to know." data-zh="🎙️ 每天一集的假期播客，来自 Mia 和 Zoe 想知道的事。">🎙️ A daily holiday podcast made from the things Mia and Zoe want to know.</p>
 </header>
 
+<h2 class="sec"><span class="chip">📻</span><span data-en="Episodes" data-zh="播客节目">Episodes</span><span class="hint" data-en="2 episodes so far" data-zh="已经有 2 集啦">2 episodes so far</span></h2>
+
+<article class="card ep latest">
+  <div class="ephead">
+    <div class="cover"><div class="tileimg">2</div><span class="pin">🧷</span></div>
+    <div>
+      <span class="latestpill" data-en="Latest episode · Episode 2" data-zh="最新一集 · 第 2 集">Latest episode · Episode 2</span>
+      <div class="meta">29 Dec 2026 · 7:36</div>
+      <h3>Mimi Zozo: Two Moon Mysteries</h3>
+    </div>
+  </div>
+  <p class="desc" data-en="Two moon questions in one episode — why does the moon follow our car, and why does it sometimes look so big?" data-zh="一集回答两个月亮问题——为什么月亮跟着车走，为什么它有时候看起来特别大？">Two moon questions in one episode — why does the moon follow our car, and why does it sometimes look so big?</p>
+  <audio controls preload="none" data-b64="audio/ep2-two-moon-mysteries.mp3.b64"></audio>
+  <div class="word" onclick="sayWord('distance')">
+    <div data-en="📖 New word · tap to hear 🔊" data-zh="📖 新词 · 点一点听发音 🔊">📖 New word · tap to hear 🔊</div>
+    <div class="en">distance · 距离</div>
+    <div class="letters"><span>D</span><span>I</span><span>S</span><span>T</span><span>A</span><span>N</span><span>C</span><span>E</span></div>
+  </div>
+</article>
+
+<article class="card ep alt">
+  <div class="ephead">
+    <div class="cover"><div class="tileimg">1</div></div>
+    <div>
+      <span class="latestpill" style="background:var(--soft);color:var(--dim)" data-en="Episode 1" data-zh="第 1 集">Episode 1</span>
+      <div class="meta">28 Dec 2026 · 6:21</div>
+      <h3>Mia and Zoe: The Blue Rings and the Two Coats</h3>
+    </div>
+  </div>
+  <p class="desc" data-en="A tiny octopus with glowing blue rings, an emperor penguin with two coats of feathers, and a spelling game: rain, train, paint!" data-zh="一只带发光蓝环的小章鱼，一只穿两层羽毛外套的帝企鹅，还有拼写游戏：rain、train、paint！">A tiny octopus with glowing blue rings, an emperor penguin with two coats of feathers, and a spelling game: rain, train, paint!</p>
+  <audio controls preload="none" data-b64="audio/ep1-blue-rings-two-coats.mp3.b64"></audio>
+  <div class="safety" data-en="🛡️ Safety: blue-ringed octopus — look, never touch. If it bites, tell an adult and call 000." data-zh="🛡️ 安全提示：蓝环章鱼——只看不摸。如果被咬，马上告诉大人并拨打 000。">🛡️ Safety: blue-ringed octopus — look, never touch. If it bites, tell an adult and call 000.</div>
+</article>
+
+<div id="moreeps" style="display:none"></div>
+<div style="text-align:center;display:none" id="morewrap"><button class="btn peekb" id="morebtn" onclick="toggleMore()" data-en="More episodes ▾" data-zh="更多节目 ▾">More episodes ▾</button></div>
+
+
 <section class="card composer" id="composer">
   <div class="tape"></div>
   <div class="label" data-en="Who's talking?" data-zh="谁在说话？">Who's talking?</div>
@@ -233,44 +271,16 @@ footer{text-align:center;color:var(--dim);padding:26px 0 0;font-size:15px}
   <div class="stamp">Aired!</div>
 </article>
 
-<h2 class="sec"><span class="chip">📻</span><span data-en="Past episodes" data-zh="往期节目">Past episodes</span><span class="hint" data-en="2 episodes so far" data-zh="已经有 2 集啦">2 episodes so far</span></h2>
-
-<article class="card ep latest">
-  <div class="ephead">
-    <div class="cover"><div class="tileimg">2</div><span class="pin">🧷</span></div>
-    <div>
-      <span class="latestpill" data-en="Latest episode · Episode 2" data-zh="最新一集 · 第 2 集">Latest episode · Episode 2</span>
-      <div class="meta">29 Dec 2026 · 7:36</div>
-      <h3>Mimi Zozo: Two Moon Mysteries</h3>
-    </div>
-  </div>
-  <p class="desc" data-en="Two moon questions in one episode — why does the moon follow our car, and why does it sometimes look so big?" data-zh="一集回答两个月亮问题——为什么月亮跟着车走，为什么它有时候看起来特别大？">Two moon questions in one episode — why does the moon follow our car, and why does it sometimes look so big?</p>
-  <audio controls preload="none" data-b64="audio/ep2-two-moon-mysteries.mp3.b64"></audio>
-  <div class="word" onclick="sayWord('distance')">
-    <div data-en="📖 New word · tap to hear 🔊" data-zh="📖 新词 · 点一点听发音 🔊">📖 New word · tap to hear 🔊</div>
-    <div class="en">distance · 距离</div>
-    <div class="letters"><span>D</span><span>I</span><span>S</span><span>T</span><span>A</span><span>N</span><span>C</span><span>E</span></div>
-  </div>
-</article>
-
-<article class="card ep alt">
-  <div class="ephead">
-    <div class="cover"><div class="tileimg">1</div></div>
-    <div>
-      <span class="latestpill" style="background:var(--soft);color:var(--dim)" data-en="Episode 1" data-zh="第 1 集">Episode 1</span>
-      <div class="meta">28 Dec 2026 · 6:21</div>
-      <h3>Mia and Zoe: The Blue Rings and the Two Coats</h3>
-    </div>
-  </div>
-  <p class="desc" data-en="A tiny octopus with glowing blue rings, an emperor penguin with two coats of feathers, and a spelling game: rain, train, paint!" data-zh="一只带发光蓝环的小章鱼，一只穿两层羽毛外套的帝企鹅，还有拼写游戏：rain、train、paint！">A tiny octopus with glowing blue rings, an emperor penguin with two coats of feathers, and a spelling game: rain, train, paint!</p>
-  <audio controls preload="none" data-b64="audio/ep1-blue-rings-two-coats.mp3.b64"></audio>
-  <div class="safety" data-en="🛡️ Safety: blue-ringed octopus — look, never touch. If it bites, tell an adult and call 000." data-zh="🛡️ 安全提示：蓝环章鱼——只看不摸。如果被咬，马上告诉大人并拨打 000。">🛡️ Safety: blue-ringed octopus — look, never touch. If it bites, tell an adult and call 000.</div>
-</article>
-
 <footer data-en="Made with love for Mia 💜 and Zoe 💗 · Adelaide, Australia" data-zh="为 Mia 💜 和 Zoe 💗 用心制作 · 澳大利亚阿德莱德">Made with love for Mia 💜 and Zoe 💗 · Adelaide, Australia</footer>
 </div>
 
 <script>
+function toggleMore(){
+  const box=document.getElementById("moreeps"),btn=document.getElementById("morebtn");
+  const open=box.style.display!=="none";
+  box.style.display=open?"none":"block";
+  btn.textContent=open?(lang==="en"?"More episodes ▾":"更多节目 ▾"):(lang==="en"?"Show less ▴":"收起 ▴");
+}
 // fairy lights
 (function(){const cols=["#ffd98a","#ffb3c9","#c9b3f5","#a8e6cf"];const box=document.getElementById("lights");
 for(let i=0;i<15;i++){const d=document.createElement("i");const c=cols[i%4];
