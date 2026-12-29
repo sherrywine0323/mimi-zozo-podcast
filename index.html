@@ -354,7 +354,7 @@ function draw(){const w=words[n].w,long=w.length>6;
   $("slots").innerHTML=[...w].map((_,i)=>`<button class="${put[i]!=null?"f":""}${done?" ok":""}" data-i="${i}" aria-label="${put[i]!=null?letters[put[i]]:"empty"}">${put[i]!=null?letters[put[i]]:""}</button>`).join("");
   $("tiles").innerHTML=letters.map((c,i)=>`<button data-i="${i}" ${put.includes(i)?"disabled":""}>${c}</button>`).join("")}
 $("tiles").onclick=e=>{const b=e.target.closest("button");if(!b||b.disabled||done)return;put.push(+b.dataset.i);const w=words[n].w;
-  if(put.length===w.length){if(put.map(i=>letters[i]).join("")===w){done=true;$("msg").textContent=t("Yes! "+w+"!","对啦！"+w+"！");spellOut(w);showWeek();
+  if(put.length===w.length){if(put.map(i=>letters[i]).join("")===w){done=true;$("msg").textContent=t("Yes! "+w+"!","对啦！"+w+"！");showWeek();
       timer=setTimeout(()=>{if(n<4){n++;load()}else{$("msg").textContent=t("You finished all five! Tap New words to play more.","五个都拼完啦！点“换一组”继续玩。")}},2600)}
     else $("msg").textContent=t("Nearly! Tap a letter to take it back.","差一点！点一下字母把它拿回来。")}
   else $("msg").textContent="";draw()};
