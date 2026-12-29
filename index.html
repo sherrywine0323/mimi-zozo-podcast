@@ -305,7 +305,6 @@ $("eps").innerHTML=EPISODES.map((e,i)=>`<article class="card ep">
  <h3>${e.title}</h3><p ${attr(e.en,e.zh)}></p>
  <div class="player"><button class="pp"></button><input type="range" min="0" max="${e.secs}" value="0" step="1"><div class="time"><span>0:00</span><span>${mmss(e.secs)}</span></div><audio preload="none" src="${e.audio}"></audio></div>
  <p class="msg err" hidden></p>
- ${e.word?`<button class="word" data-say="${e.word}"><span ${attr("New word: tap to hear it","新词：点一点听发音")}></span><b>${e.word} ${e.wordZh}</b></button>`:""}
  ${e.safeEn?`<div class="safe" ${attr(e.safeEn,e.safeZh)}></div>`:""}</div></article>`).join("");
 const players=[...document.querySelectorAll(".ep")].map((el,i)=>{
   const a=el.querySelector("audio"),b=el.querySelector(".pp"),r=el.querySelector("input"),now=el.querySelector(".time span"),err=el.querySelector(".err");
