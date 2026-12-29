@@ -256,6 +256,7 @@ footer{text-align:center;color:var(--dim);padding:26px 0 0;font-size:15px}
 <div class="checker"></div>
 <h2 class="sec"><span class="chip">✅</span><span data-en="Already on the show" data-zh="已经播过啦">Already on the show</span><span class="count">2</span><span class="hint" data-en="Already talked about" data-zh="已经聊过了">Already talked about</span></h2>
 
+<div id="airedbox" style="display:none">
 <article class="card qcard">
   <div class="tape pink"></div>
   <div class="qhead"><span class="qava">☀️</span><span class="qname">Parent</span><span class="kindpill" data-en="❓ I want to know" data-zh="❓ 想知道的">❓ I want to know</span></div>
@@ -271,6 +272,9 @@ footer{text-align:center;color:var(--dim);padding:26px 0 0;font-size:15px}
   <div class="stamp">Aired!</div>
 </article>
 
+</div>
+<div style="text-align:center"><button class="btn peekb" id="airedmore" onclick="toggleAired()" data-en="More ▾" data-zh="更多 ▾">More ▾</button></div>
+
 <footer data-en="Made with love for Mia 💜 and Zoe 💗 · Adelaide, Australia" data-zh="为 Mia 💜 和 Zoe 💗 用心制作 · 澳大利亚阿德莱德">Made with love for Mia 💜 and Zoe 💗 · Adelaide, Australia</footer>
 </div>
 
@@ -280,6 +284,12 @@ function toggleMore(){
   const open=box.style.display!=="none";
   box.style.display=open?"none":"block";
   btn.textContent=open?(lang==="en"?"More episodes ▾":"更多节目 ▾"):(lang==="en"?"Show less ▴":"收起 ▴");
+}
+function toggleAired(){
+  const box=document.getElementById("airedbox"),btn=document.getElementById("airedmore");
+  const open=box.style.display!=="none";
+  box.style.display=open?"none":"block";
+  btn.textContent=open?(lang==="en"?"More ▾":"更多 ▾"):(lang==="en"?"Show less ▴":"收起 ▴");
 }
 // fairy lights
 (function(){const cols=["#ffd98a","#ffb3c9","#c9b3f5","#a8e6cf"];const box=document.getElementById("lights");
