@@ -319,7 +319,7 @@ $("eps").innerHTML=EPISODES.map((e,i)=>`<article class="card ep">
  <svg class="pic" viewBox="0 0 640 270" aria-hidden="true">${PICS[e.pic]||PICS.moon}</svg>
  <div class="in"><p class="meta">${i?"":`<span class="new" ${attr("New","最新")}></span>`}<span ${attr("Episode "+e.no,"第 "+e.no+" 集")}></span>, ${e.date}</p>
  <h3>${e.title}</h3><p ${attr(e.en,e.zh)}></p>
- <div class="player"><button class="pp"></button><input type="range" min="0" max="${e.secs}" value="0" step="1"><div class="time"><span>0:00</span><span>${mmss(e.secs)}</span></div><audio preload="none" src="${e.audio}"></audio></div>
+ <div class="player"><button class="pp"></button><input type="range" min="0" max="${e.secs}" value="0" step="1"><div class="time"><span>0:00</span><span>${mmss(e.secs)}</span></div><audio preload="metadata" src="${e.audio}"></audio></div>
  <p class="msg err" hidden></p>
  ${e.safeEn?`<div class="safe" ${attr(e.safeEn,e.safeZh)}></div>`:""}</div></article>`).join("");
 const players=[...document.querySelectorAll(".ep")].map((el,i)=>{
@@ -329,8 +329,14 @@ const players=[...document.querySelectorAll(".ep")].map((el,i)=>{
     document.querySelectorAll("audio").forEach(o=>o!==a&&o.pause());try{speechSynthesis.cancel()}catch(e){}
     err.hidden=true;a.play().catch(x=>{if(x.name==="AbortError")return;err.hidden=false;err.textContent=t("The episode did not load. Check the internet and tap play again.","节目没有加载出来，检查一下网络再点播放。")})};
   a.onplay=a.onpause=a.onended=paint;
-  a.onloadedmetadata=()=>{if(isFinite(a.duration))r.max=Math.floor(a.duration);if(+r.value)a.currentTime=+r.value};
-  a.ontimeupdate=()=>{r.value=a.currentTime;now.textContent=mmss(a.currentTime)};
+  let saved=0;try{saved=+localStorage.getItem("mimi-pos-"+EPISODES[i].no)||0}catch(e){}
+  if(saved>5&&saved<EPISODES[i].secs-10)r.value=saved;
+  a.onloadedmetadata=()=>{if(isFinite(a.duration))r.max=Math.floor(a.duration);if(+r.value&&a.currentTime<1)a.currentTime=+r.value};
+  a.ontimeupdate=()=>{r.value=a.currentTime;now.textContent=mmss(a.currentTime);try{localStorage.setItem("mimi-pos-"+EPISODES[i].no,Math.floor(a.currentTime))}catch(e){}};
+  let recovering=false;
+  const recover=()=>{if(recovering||a.paused||a.ended)return;recovering=true;const pos=a.currentTime;setTimeout(()=>{if(a.paused||a.ended){recovering=false;return}if(a.readyState<3){a.load();a.oncanplay=()=>{a.currentTime=pos;a.play().catch(()=>{});a.oncanplay=null}}recovering=false},4000)};
+  a.onstalled=a.onwaiting=recover;
+  a.onerror=()=>{if(!a.paused)recover()};
   r.oninput=()=>{now.textContent=mmss(+r.value);if(a.readyState)a.currentTime=+r.value};
   paint();return paint});
 
