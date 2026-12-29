@@ -248,7 +248,7 @@ footer{color:#fff;text-align:center;padding:40px 16px 44px;font-weight:700}
 {
 /* ---------- CONTENT: to add an episode, put a new block at the TOP of EPISODES ---------- */
 const EPISODES=[
- {no:2,date:"29 Dec 2026",secs:456,audio:"audio/ep2-two-moon-mysteries.mp3",pic:"moon",
+ {no:2,date:"29 Dec 2026",secs:443,audio:"audio/ep2-two-moon-mysteries.mp3.b64",pic:"moon",
   title:"Mimi Zozo: Two Moon Mysteries",
   en:"Two moon questions in one episode: why does the moon follow our car, and why does it sometimes look so big?",
   zh:"一集回答两个月亮问题：为什么月亮跟着车走，为什么它有时候看起来特别大？",
@@ -383,6 +383,19 @@ $("peek").onclick=()=>{const w=words[n].w;$("msg").textContent=w;setTimeout(()=>
 $("another").onclick=()=>{set=(set+1)%SETS;startSet()};
 startSet();applyLang();
 }
+</script>
+
+<script>
+document.querySelectorAll('audio[src$=".b64"]').forEach(a=>{
+  const url=a.getAttribute("src");a.removeAttribute("src");
+  a.addEventListener("play",async()=>{
+    if(a.src)return;a.pause();
+    const t=await (await fetch(url)).text();
+    const bin=atob(t.trim());const bytes=new Uint8Array(bin.length);
+    for(let i=0;i<bin.length;i++)bytes[i]=bin.charCodeAt(i);
+    a.src=URL.createObjectURL(new Blob([bytes],{type:"audio/mpeg"}));a.play();
+  });
+});
 </script>
 </body>
 </html>
