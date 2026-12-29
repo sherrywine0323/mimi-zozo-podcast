@@ -201,14 +201,17 @@ textarea::placeholder{color:var(--dim)}
 .sea{background:linear-gradient(#5cc3d3,#2f86b4 48%,#28508f 80%,#2c3676);overflow:hidden}
 .sea h2,.sea .sub{color:#fff;text-shadow:0 2px 0 rgba(20,40,90,.45)}
 .sea>.fl{position:absolute}
-.game{text-align:center;padding-bottom:26px}
+.game{text-align:center;padding-bottom:26px;position:relative;overflow:hidden}
+.bit{position:absolute;top:-34px;width:26px;height:26px;pointer-events:none;animation:fall 2.2s ease-in forwards}
+@keyframes fall{to{transform:translateY(460px) rotate(320deg);opacity:.2}}
+@keyframes pop{40%{transform:translateY(-12px) scale(1.12)}}
 .week{margin:0;font-weight:700;color:var(--dim)}
 .stars{display:flex;justify-content:center;gap:6px;margin:6px 0 10px}.stars svg{width:30px;height:30px;color:#e2d9ee}.stars .on{color:#ffc02e}
 .slots,.tiles{display:flex;justify-content:center;flex-wrap:wrap;gap:6px}
 .slots{min-height:54px;margin-bottom:18px}
 .slots button,.tiles button{width:46px;height:54px;border-radius:16px;border:3px dashed #b9a3e0;background:#faf7ff;font:800 27px/1 var(--display);padding:0}
 .slots .f,.tiles button{border:0;color:#fff;background:var(--mia);box-shadow:0 5px 0 rgba(64,41,92,.28)}
-.slots .f{background:var(--zoe)}.slots .ok{background:#23855a}
+.slots .f{background:var(--zoe)}.slots .ok{background:#23855a;animation:pop .5s ease-out 2}
 .slots.long button,.tiles.long button{width:clamp(28px,9vw,46px);font-size:23px}.slots.long{gap:3px;flex-wrap:nowrap}
 .tiles button:disabled{background:#e9e3f2;box-shadow:none;color:transparent;cursor:default}
 .acts{display:flex;flex-wrap:wrap;justify-content:center;gap:10px;margin-top:8px}
@@ -349,9 +352,32 @@ $("asksend").onclick=async()=>{
 /* ---------- SPELLING ---------- */
 const ALL=WEEKS.flatMap(([p,ws],i)=>ws.split(" ").map(w=>({p,w,i}))),SETS=ALL.length/5;
 const d=new Date();let set=Math.floor(Date.UTC(d.getFullYear(),d.getMonth(),d.getDate())/864e5)%SETS;
-let words=[],n=0,letters=[],put=[],timer,done=false;
+let words=[],n=0,letters=[],put=[],timer,done=false,turn=0,ac;
+/* Rising chime plus clapping, made in the browser so no sound file is needed */
+function cheer(big){try{
+  ac=ac||new (window.AudioContext||window.webkitAudioContext)();ac.resume();
+  const t0=ac.currentTime+.03;
+  (big?[523,659,784,1047,784,1047,1319]:[659,784,1047]).forEach((f,i)=>{const o=ac.createOscillator(),g=ac.createGain(),s=t0+i*.12;
+    o.type="triangle";o.frequency.value=f;g.gain.setValueAtTime(.0001,s);g.gain.exponentialRampToValueAtTime(.3,s+.02);g.gain.exponentialRampToValueAtTime(.0001,s+.45);
+    o.connect(g).connect(ac.destination);o.start(s);o.stop(s+.5)});
+  const buf=ac.createBuffer(1,Math.ceil(ac.sampleRate*.04),ac.sampleRate),b=buf.getChannelData(0);
+  for(let i=0;i<b.length;i++)b[i]=(Math.random()*2-1)*Math.pow(1-i/b.length,3);
+  for(let i=0;i<(big?90:32);i++){const c=ac.createBufferSource(),q=ac.createBiquadFilter(),g=ac.createGain();
+    c.buffer=buf;q.type="bandpass";q.frequency.value=900+Math.random()*1500;g.gain.value=.25+Math.random()*.35;
+    c.connect(q).connect(g).connect(ac.destination);c.start(t0+.2+Math.random()*(big?2.4:1))}
+}catch(e){}}
+function party(count){if(matchMedia("(prefers-reduced-motion:reduce)").matches)return;const g=document.querySelector(".game"),cols=["#ffc02e","#c9477c","#7a57c2","#5cc3d3"];
+  for(let i=0;i<count;i++){const s=document.createElement("span");s.className="bit";s.style.left=Math.random()*94+"%";s.style.color=cols[i%4];s.style.animationDelay=Math.random()*.5+"s";s.innerHTML=`<svg width="26" height="26" aria-hidden="true"><use href="#${i%2?"heart":"star"}"/></svg>`;g.append(s);setTimeout(()=>s.remove(),2900)}}
+const PRAISE=[["Yes!","对啦！"],["Hooray!","太棒啦！"],["You got it!","拼对啦！"],["Brilliant!","真厉害！"]];
+function win(w){const k=++turn,p=PRAISE[Math.floor(Math.random()*PRAISE.length)];let moved=false;
+  document.querySelectorAll("audio").forEach(a=>a.pause());
+  $("msg").textContent=t(p[0]+" "+w+"!",p[1]+w+"！");cheer();party(16);
+  try{speechSynthesis.cancel()}catch(e){}
+  const next=()=>{if(moved||k!==turn)return;moved=true;clearTimeout(timer);
+    if(n<4){n++;load()}else{$("msg").textContent=t("You finished all five! Tap New words to play more.","五个都拼完啦！点“换一组”继续玩。");cheer(true);party(44)}};
+  timer=setTimeout(next,2600)}
 function shuffle(a){for(let i=a.length-1;i>0;i--){const j=Math.floor(Math.random()*(i+1));[a[i],a[j]]=[a[j],a[i]]}return a}
-function startSet(){clearTimeout(timer);words=ALL.slice(set*5,set*5+5);n=0;load()}
+function startSet(){turn++;clearTimeout(timer);words=ALL.slice(set*5,set*5+5);n=0;load()}
 function load(){done=false;put=[];$("msg").textContent="";const w=words[n].w;do letters=shuffle([...w]);while(letters.join("")===w);showWeek();draw()}
 function showWeek(){const x=words[Math.min(n,4)];$("week").textContent=t("Week "+(x.i+1)+": ","第 "+(x.i+1)+" 周：")+x.p;$("stars").innerHTML=words.map((_,i)=>`<svg class="${i<n+(done?1:0)?"on":""}"><use href="#star"/></svg>`).join("")}
 function draw(){const w=words[n].w,long=w.length>6;
@@ -359,8 +385,7 @@ function draw(){const w=words[n].w,long=w.length>6;
   $("slots").innerHTML=[...w].map((_,i)=>`<button class="${put[i]!=null?"f":""}${done?" ok":""}" data-i="${i}" aria-label="${put[i]!=null?letters[put[i]]:"empty"}">${put[i]!=null?letters[put[i]]:""}</button>`).join("");
   $("tiles").innerHTML=letters.map((c,i)=>`<button data-i="${i}" ${put.includes(i)?"disabled":""}>${c}</button>`).join("")}
 $("tiles").onclick=e=>{const b=e.target.closest("button");if(!b||b.disabled||done)return;put.push(+b.dataset.i);const w=words[n].w;
-  if(put.length===w.length){if(put.map(i=>letters[i]).join("")===w){done=true;$("msg").textContent=t("Yes! "+w+"!","对啦！"+w+"！");showWeek();
-      timer=setTimeout(()=>{if(n<4){n++;load()}else{$("msg").textContent=t("You finished all five! Tap New words to play more.","五个都拼完啦！点“换一组”继续玩。")}},2600)}
+  if(put.length===w.length){if(put.map(i=>letters[i]).join("")===w){done=true;win(w);showWeek()}
     else $("msg").textContent=t("Nearly! Tap a letter to take it back.","差一点！点一下字母把它拿回来。")}
   else $("msg").textContent="";draw()};
 $("slots").onclick=e=>{const b=e.target.closest(".f");if(!b||done)return;put.splice(+b.dataset.i,1);$("msg").textContent="";draw()};
