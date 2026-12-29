@@ -251,7 +251,7 @@ footer{color:#fff;text-align:center;padding:40px 16px 44px;font-weight:700}
 {
 /* ---------- CONTENT: to add an episode, put a new block at the TOP of EPISODES ---------- */
 const EPISODES=[
- {no:3,date:"30 Dec 2026",secs:483,audio:"audio/ep3-the-suns-three-tricks.mp3.b64",pic:"sun",
+ {no:3,date:"30 Dec 2026",secs:483,audio:"audio/ep3-the-suns-three-tricks.mp3",pic:"sun",
   title:"Mimi Zozo: The Sun's Three Tricks",
   en:"Three sunny questions in one episode: how does the sun make heat, how do shadows happen, and how do rainbows paint the sky?",
   zh:"一集回答三个太阳问题：太阳怎么发热，影子是怎么来的，彩虹怎么画上天空？",
@@ -322,8 +322,6 @@ $("eps").innerHTML=EPISODES.map((e,i)=>`<article class="card ep">
  <div class="player"><button class="pp"></button><input type="range" min="0" max="${e.secs}" value="0" step="1"><div class="time"><span>0:00</span><span>${mmss(e.secs)}</span></div><audio preload="metadata" src="${e.audio}"></audio></div>
  <p class="msg err" hidden></p>
  ${e.safeEn?`<div class="safe" ${attr(e.safeEn,e.safeZh)}></div>`:""}</div></article>`).join("");
-/* temporary b64 audio decoder (Claude to replace with normal mp3) */
-document.querySelectorAll("audio").forEach(a=>{const s=a.getAttribute("src");if(s&&s.endsWith(".b64")){a.removeAttribute("src");fetch(s).then(r=>r.text()).then(t=>{const bin=atob(t.trim()),buf=new Uint8Array(bin.length);for(let i=0;i<bin.length;i++)buf[i]=bin.charCodeAt(i);a.src=URL.createObjectURL(new Blob([buf],{type:"audio/mpeg"}))}).catch(()=>{})}});
 const players=[...document.querySelectorAll(".ep")].map((el,i)=>{
   const a=el.querySelector("audio"),b=el.querySelector(".pp"),r=el.querySelector("input"),now=el.querySelector(".time span"),err=el.querySelector(".err");
   const paint=()=>{b.innerHTML=icon(a.paused?"play":"pause");b.setAttribute("aria-label",(a.paused?t("Play","播放"):t("Pause","暂停"))+" "+EPISODES[i].title);r.setAttribute("aria-label",t("Move through the episode","拖动进度"))};
