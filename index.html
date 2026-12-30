@@ -251,7 +251,7 @@ footer{color:#fff;text-align:center;padding:40px 16px 44px;font-weight:700}
 {
 /* ---------- CONTENT: to add an episode, put a new block at the TOP of EPISODES ---------- */
 const EPISODES=[
- {no:4,date:"31 Dec 2026",secs:490,audio:"audio/ep4-secrets-in-stone.mp3.b64",pic:"stone",
+ {no:4,date:"31 Dec 2026",secs:490,audio:"audio/ep4-secrets-in-stone.mp3",pic:"stone",
   title:"Mimi Zozo: Secrets in Stone",
   en:"Two stone secrets: can dinosaur poo really become a fossil, and how does a cave make echoes?",
   zh:"两个石头秘密：恐龙的便便真的能变成化石吗？山洞又是怎么产生回声的？",
@@ -417,6 +417,5 @@ $("another").onclick=()=>{set=(set+1)%SETS;startSet()};
 startSet();applyLang();
 }
 </script>
-<script>document.addEventListener("DOMContentLoaded",()=>{document.querySelectorAll("audio").forEach(async a=>{const s=a.getAttribute("src");if(s&&s.endsWith(".b64")){try{const t=await(await fetch(s)).text();const bin=atob(t.trim());const buf=new Uint8Array(bin.length);for(let i=0;i<bin.length;i++)buf[i]=bin.charCodeAt(i);a.src=URL.createObjectURL(new Blob([buf],{type:"audio/mpeg"}))}catch(e){}}})});</script>
 </body>
 </html>
