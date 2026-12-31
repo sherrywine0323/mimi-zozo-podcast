@@ -91,7 +91,6 @@ h1{font-size:clamp(40px,11.500vw,60px);line-height:.98;font-weight:800;margin:10
       <nav class="jump">
         <a href="#listen"><svg><use href="#moon"/></svg><span data-en="Listen" data-zh="听节目">Listen</span></a>
         <a href="#ask"><svg><use href="#koala"/></svg><span data-en="Ask" data-zh="提问">Ask</span></a>
-        <a href="#spell"><svg><use href="#octo"/></svg><span data-en="Spell" data-zh="拼单词">Spell</span></a>
       </nav>
       <p class="intro" data-en="A daily holiday podcast made from the things Mia and Zoe want to know." data-zh="每天一集的假期播客，来自 Mia 和 Zoe 想知道的事。">A daily holiday podcast made from the things Mia and Zoe want to know.</p>
     </div>
@@ -196,48 +195,21 @@ textarea::placeholder{color:var(--dim)}
   </svg>
 </section>
 
-<!-- 4. SEA: SPELLING, THEN DEEPER -->
+<!-- 4. SEA: QUESTIONS -->
 <style>
 .sea{background:linear-gradient(#5cc3d3,#2f86b4 48%,#28508f 80%,#2c3676);overflow:hidden}
 .sea h2,.sea .sub{color:#fff;text-shadow:0 2px 0 rgba(20,40,90,.45)}
 .sea>.fl{position:absolute}
-.game{text-align:center;padding-bottom:26px;position:relative;overflow:hidden}
-.bit{position:absolute;top:-34px;width:26px;height:26px;pointer-events:none;animation:fall 2.2s ease-in forwards}
-@keyframes fall{to{transform:translateY(460px) rotate(320deg);opacity:.2}}
-@keyframes pop{40%{transform:translateY(-12px) scale(1.12)}}
-.week{margin:0;font-weight:700;color:var(--dim)}
-.stars{display:flex;justify-content:center;gap:6px;margin:6px 0 10px}.stars svg{width:30px;height:30px;color:#e2d9ee}.stars .on{color:#ffc02e}
-.slots,.tiles{display:flex;justify-content:center;flex-wrap:wrap;gap:6px}
-.slots{min-height:54px;margin-bottom:18px}
-.slots button,.tiles button{width:46px;height:54px;border-radius:16px;border:3px dashed #b9a3e0;background:#faf7ff;font:800 27px/1 var(--display);padding:0}
-.slots .f,.tiles button{border:0;color:#fff;background:var(--mia);box-shadow:0 5px 0 rgba(64,41,92,.28)}
-.slots .f{background:var(--zoe)}.slots .ok{background:#23855a;animation:pop .5s ease-out 2}
-.slots.long button,.tiles.long button{width:clamp(28px,9vw,46px);font-size:23px}.slots.long{gap:3px;flex-wrap:nowrap}
-.tiles button:disabled{background:#e9e3f2;box-shadow:none;color:transparent;cursor:default}
 .acts{display:flex;flex-wrap:wrap;justify-content:center;gap:10px;margin-top:8px}
 .aired{display:flex;gap:14px;align-items:center;margin-bottom:14px;padding:14px 18px}
 .aired svg{flex:none;width:42px;height:42px;color:var(--mum)}.aired p{margin:0}
 .aired small{font-size:15px;color:#1f6f4d;font-weight:700}
 footer{color:#fff;text-align:center;padding:40px 16px 44px;font-weight:700}
 </style>
-<section class="scene sea" id="spell">
+<section class="scene sea" id="questions">
   <svg class="fl" style="right:6%;top:26px;width:70px;height:44px"><use href="#fish"/></svg>
   <svg class="fl" viewBox="0 0 60 200" style="right:2px;top:47%;width:46px;height:156px" fill="none" stroke="#fff" stroke-width="3" opacity=".6"><circle cx="24" cy="170" r="12"/><circle cx="40" cy="120" r="8"/><circle cx="20" cy="80" r="6"/><circle cx="36" cy="30" r="10"/></svg>
   <div class="wrap" style="padding-top:20px">
-    <h2 data-en="Spelling game" data-zh="拼写游戏">Spelling game</h2>
-    <p class="sub" data-en="Five Year 2 words every day" data-zh="每天五个 Year 2 单词">Five Year 2 words every day</p>
-    <div class="card game">
-      <p class="week" id="week"></p>
-      <div class="stars" id="stars"></div>
-      <div class="slots" id="slots"></div>
-      <div class="tiles" id="tiles"></div>
-      <p class="msg" id="msg" role="status"></p>
-      <div class="acts">
-        <button class="btn" id="hear" style="background:var(--zoe)" data-en="Listen" data-zh="听一听">Listen</button>
-        <button class="btn soft" id="peek" data-en="Peek" data-zh="偷看一下">Peek</button>
-        <button class="btn soft" id="another" data-en="New words" data-zh="换一组">New words</button>
-      </div>
-    </div>
     <div style="display:flex;justify-content:center;margin:26px 0 6px"><svg width="170" height="148" aria-hidden="true"><use href="#octo"/></svg></div>
     <h2 data-en="Questions we have asked" data-zh="我们问过的问题">Questions we have asked</h2>
     <p class="sub" data-en="Tap More to see them — answered ones are marked" data-zh="点 More 展开，讲过的会标出来">Tap More to see them — answered ones are marked</p>
@@ -290,19 +262,6 @@ const PICS={
  sun:`<rect width="640" height="270" fill="#bfe6f3"/><g fill="none" stroke-width="16"><path d="M120 235a200 200 0 0 1 400 0" stroke="#ff8fb3"/><path d="M142 235a178 178 0 0 1 356 0" stroke="#ffb26b"/><path d="M164 235a156 156 0 0 1 312 0" stroke="#ffe9a8"/><path d="M186 235a134 134 0 0 1 268 0" stroke="#9fe3b1"/><path d="M208 235a112 112 0 0 1 224 0" stroke="#8fd0f0"/><path d="M230 235a90 90 0 0 1 180 0" stroke="#c3a6e8"/></g><g stroke="#f5b93f" stroke-width="7" stroke-linecap="round"><path d="M96 28v-16M58 44L46 32M134 44l12-12M50 84H34M142 84h16M62 122l-12 12M130 122l12 12"/></g><circle cx="96" cy="84" r="40" fill="#ffd94d"/><circle cx="82" cy="78" r="5" fill="#8a5a12"/><circle cx="110" cy="78" r="5" fill="#8a5a12"/><path d="M82 94q14 12 28 0" fill="none" stroke="#8a5a12" stroke-width="4" stroke-linecap="round"/><use href="#cloud" x="470" y="18" width="130" height="58" color="#fff"/><path d="M0 235h640v35H0z" fill="#8fd6a0"/><ellipse cx="250" cy="248" rx="95" ry="12" fill="#4a3560" opacity=".45"/><ellipse cx="420" cy="248" rx="95" ry="12" fill="#4a3560" opacity=".45"/><circle cx="250" cy="196" r="17" fill="#ff8fb3"/><path d="M250 213v24M232 222h36M250 237l-14 12M250 237l14 12" stroke="#e8709a" stroke-width="8" stroke-linecap="round" fill="none"/><circle cx="420" cy="196" r="17" fill="#c3a6e8"/><path d="M420 213v24M402 222h36M420 237l-14 12M420 237l14 12" stroke="#8e6cc9" stroke-width="8" stroke-linecap="round" fill="none"/>`,
  stone:`<rect width="640" height="270" fill="#3a2c5e"/><path d="M70 270V150q0-110 160-125 150-14 250 35 90 44 90 120v90z" fill="#6f58b4"/><path d="M120 270V165q0-85 125-98 115-11 195 28 70 34 70 95v80z" fill="#2a2058"/><g fill="#8e6cc9"><path d="M190 82l18 62 16-58z"/><path d="M300 68l16 76 16-72z"/><path d="M410 82l14 52 15-48z"/></g><g fill="none" stroke="#ffe9a8" stroke-width="6" stroke-linecap="round"><path d="M250 190q40-34 80 0"/><path d="M230 215q60-48 120 0"/></g><ellipse cx="455" cy="225" rx="72" ry="26" fill="#d9c7a7"/><path d="M410 225q22-16 44 0t44 0" fill="none" stroke="#8a6d3b" stroke-width="6" stroke-linecap="round"/><circle cx="160" cy="225" r="16" fill="#ff8fb3"/><circle cx="205" cy="225" r="16" fill="#c3a6e8"/>`
 };
-const WEEKS=[
-["Long a: ai and ay","rain train paint snail wait day tray spray today away"],
-["Long e: ee and ea","sheep teeth queen sweet beach dream team leaf clean three"],
-["oa, ow and ew","boat coat road toast snow grow slow yellow new grew"],
-["Long i: igh, ie and y","night light bright high right tie pie fly sky try"],
-["Two sounds of oo","moon food spoon zoo room book good wood foot look"],
-["ar, or, ir, ur","car park star fork horse short bird girl turn nurse"],
-["Silent letters","knife knee knock write wrong lamb thumb climb know wrist"],
-["Compound words","sunshine football bedroom backpack playground rainbow sandpit cupcake homework birthday"],
-["Prefixes and suffixes","unhappy undo unsafe unfair helpful careful slowly quickly playful kindness"],
-["Tricky words","once only friend people again many every could would should"]
-];
-
 /* ---------- LANGUAGE ---------- */
 const $=id=>document.getElementById(id),zh=()=>lang==="zh",t=(en,cn)=>zh()?cn:en;
 let lang="en";try{lang=localStorage.getItem("mimi-lang")==="zh"?"zh":"en"}catch(e){}
@@ -318,7 +277,7 @@ function applyLang(){
   $("aired").innerHTML=AIRED.map(a=>`<div class="card aired">${icon("star")}<p>${t(a.en,a.zh)}<br><small>${a.ep?t("✓ Answered in “"+a.ep+"”","✓ 在《"+a.ep+"》里讲过啦"):t("Coming up on the show","快要播啦")}</small></p></div>`).join("");
 }
 $("airedmore").onclick=()=>{const d=$("aired"),open=d.hidden;d.hidden=!open;$("airedmore").textContent=open?t("Show less","收起"):t("More","展开")};
-for(const l of ["en","zh"])$("lang"+l).onclick=()=>{lang=l;try{localStorage.setItem("mimi-lang",l)}catch(e){}applyLang();showWeek();players.forEach(p=>p())};
+for(const l of ["en","zh"])$("lang"+l).onclick=()=>{lang=l;try{localStorage.setItem("mimi-lang",l)}catch(e){}applyLang();players.forEach(p=>p())};
 
 /* ---------- EPISODES + PLAYER ---------- */
 const attr=(en,cn)=>`data-en="${en}" data-zh="${cn}"`;
@@ -347,9 +306,6 @@ const players=[...document.querySelectorAll(".ep")].map((el,i)=>{
   r.oninput=()=>{now.textContent=mmss(+r.value);if(a.readyState)a.currentTime=+r.value};
   paint();return paint});
 
-function say(text,rate){try{document.querySelectorAll("audio").forEach(a=>a.pause());const u=new SpeechSynthesisUtterance(text);u.lang="en-AU";u.rate=rate||.85;speechSynthesis.cancel();speechSynthesis.speak(u)}catch(e){}}
-const spellOut=w=>say(w+". "+w.split("").join(". ")+". "+w+"!",.8);
-document.querySelectorAll("[data-say]").forEach(b=>b.onclick=()=>spellOut(b.dataset.say));
 
 /* ---------- ASK ---------- */
 let who="Mia",kind="想知道的";
@@ -371,50 +327,7 @@ $("asksend").onclick=async()=>{
   btn.disabled=false};
 
 
-/* ---------- SPELLING ---------- */
-const ALL=WEEKS.flatMap(([p,ws],i)=>ws.split(" ").map(w=>({p,w,i}))),SETS=ALL.length/5;
-const d=new Date();let set=Math.floor(Date.UTC(d.getFullYear(),d.getMonth(),d.getDate())/864e5)%SETS;
-let words=[],n=0,letters=[],put=[],timer,done=false,turn=0,ac;
-/* Rising chime plus clapping, made in the browser so no sound file is needed */
-function cheer(big){try{
-  ac=ac||new (window.AudioContext||window.webkitAudioContext)();ac.resume();
-  const t0=ac.currentTime+.03;
-  (big?[523,659,784,1047,784,1047,1319]:[659,784,1047]).forEach((f,i)=>{const o=ac.createOscillator(),g=ac.createGain(),s=t0+i*.12;
-    o.type="triangle";o.frequency.value=f;g.gain.setValueAtTime(.0001,s);g.gain.exponentialRampToValueAtTime(.3,s+.02);g.gain.exponentialRampToValueAtTime(.0001,s+.45);
-    o.connect(g).connect(ac.destination);o.start(s);o.stop(s+.5)});
-  const buf=ac.createBuffer(1,Math.ceil(ac.sampleRate*.04),ac.sampleRate),b=buf.getChannelData(0);
-  for(let i=0;i<b.length;i++)b[i]=(Math.random()*2-1)*Math.pow(1-i/b.length,3);
-  for(let i=0;i<(big?90:32);i++){const c=ac.createBufferSource(),q=ac.createBiquadFilter(),g=ac.createGain();
-    c.buffer=buf;q.type="bandpass";q.frequency.value=900+Math.random()*1500;g.gain.value=.25+Math.random()*.35;
-    c.connect(q).connect(g).connect(ac.destination);c.start(t0+.2+Math.random()*(big?2.4:1))}
-}catch(e){}}
-function party(count){if(matchMedia("(prefers-reduced-motion:reduce)").matches)return;const g=document.querySelector(".game"),cols=["#ffc02e","#c9477c","#7a57c2","#5cc3d3"];
-  for(let i=0;i<count;i++){const s=document.createElement("span");s.className="bit";s.style.left=Math.random()*94+"%";s.style.color=cols[i%4];s.style.animationDelay=Math.random()*.5+"s";s.innerHTML=`<svg width="26" height="26" aria-hidden="true"><use href="#${i%2?"heart":"star"}"/></svg>`;g.append(s);setTimeout(()=>s.remove(),2900)}}
-const PRAISE=[["Yes!","对啦！"],["Hooray!","太棒啦！"],["You got it!","拼对啦！"],["Brilliant!","真厉害！"]];
-function win(w){const k=++turn,p=PRAISE[Math.floor(Math.random()*PRAISE.length)];let moved=false;
-  document.querySelectorAll("audio").forEach(a=>a.pause());
-  $("msg").textContent=t(p[0]+" "+w+"!",p[1]+w+"！");cheer();party(16);
-  try{speechSynthesis.cancel()}catch(e){}
-  const next=()=>{if(moved||k!==turn)return;moved=true;clearTimeout(timer);
-    if(n<4){n++;load()}else{$("msg").textContent=t("You finished all five! Tap New words to play more.","五个都拼完啦！点“换一组”继续玩。");cheer(true);party(44)}};
-  timer=setTimeout(next,2600)}
-function shuffle(a){for(let i=a.length-1;i>0;i--){const j=Math.floor(Math.random()*(i+1));[a[i],a[j]]=[a[j],a[i]]}return a}
-function startSet(){turn++;clearTimeout(timer);words=ALL.slice(set*5,set*5+5);n=0;load()}
-function load(){done=false;put=[];$("msg").textContent="";const w=words[n].w;do letters=shuffle([...w]);while(letters.join("")===w);showWeek();draw()}
-function showWeek(){const x=words[Math.min(n,4)];$("week").textContent=t("Week "+(x.i+1)+": ","第 "+(x.i+1)+" 周：")+x.p;$("stars").innerHTML=words.map((_,i)=>`<svg class="${i<n+(done?1:0)?"on":""}"><use href="#star"/></svg>`).join("")}
-function draw(){const w=words[n].w,long=w.length>6;
-  $("slots").className="slots"+(long?" long":"");$("tiles").className="tiles"+(long?" long":"");
-  $("slots").innerHTML=[...w].map((_,i)=>`<button class="${put[i]!=null?"f":""}${done?" ok":""}" data-i="${i}" aria-label="${put[i]!=null?letters[put[i]]:"empty"}">${put[i]!=null?letters[put[i]]:""}</button>`).join("");
-  $("tiles").innerHTML=letters.map((c,i)=>`<button data-i="${i}" ${put.includes(i)?"disabled":""}>${c}</button>`).join("")}
-$("tiles").onclick=e=>{const b=e.target.closest("button");if(!b||b.disabled||done)return;put.push(+b.dataset.i);const w=words[n].w;
-  if(put.length===w.length){if(put.map(i=>letters[i]).join("")===w){done=true;win(w);showWeek()}
-    else $("msg").textContent=t("Nearly! Tap a letter to take it back.","差一点！点一下字母把它拿回来。")}
-  else $("msg").textContent="";draw()};
-$("slots").onclick=e=>{const b=e.target.closest(".f");if(!b||done)return;put.splice(+b.dataset.i,1);$("msg").textContent="";draw()};
-$("hear").onclick=()=>say(words[n].w);
-$("peek").onclick=()=>{const w=words[n].w;$("msg").textContent=w;setTimeout(()=>{if($("msg").textContent===w)$("msg").textContent=""},2500)};
-$("another").onclick=()=>{set=(set+1)%SETS;startSet()};
-startSet();applyLang();
+applyLang();
 }
 </script>
 </body>
