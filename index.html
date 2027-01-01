@@ -223,7 +223,7 @@ footer{color:#fff;text-align:center;padding:40px 16px 44px;font-weight:700}
 {
 /* ---------- CONTENT: to add an episode, put a new block at the TOP of EPISODES ---------- */
 const EPISODES=[
- {no:5,date:"1 Jan 2027",secs:501,audio:"audio/ep5-from-rocks-to-light-bulbs.mp3.b64",pic:"bulb",
+ {no:5,date:"1 Jan 2027",secs:501,audio:"audio/ep5-from-rocks-to-light-bulbs.mp3",pic:"bulb",
   title:"Mimi Zozo: From Rocks to Light Bulbs",
   en:"Why are rocks hard, and why was nothing electric long ago? The invention staircase from hard rocks to light bulbs.",
   zh:"石头为什么硬？以前为什么没有电的东西？从硬石头到电灯泡的发明阶梯。",
@@ -337,9 +337,6 @@ $("asksend").onclick=async()=>{
 
 applyLang();
 }
-</script>
-<script>/* temporary b64 audio decoder - remove after Claude converts to mp3 */
-document.querySelectorAll('audio[src$=".b64"]').forEach(a=>{fetch(a.getAttribute("src")).then(r=>r.text()).then(t=>{const bin=atob(t.replace(/\s/g,""));const bytes=new Uint8Array(bin.length);for(let i=0;i<bin.length;i++)bytes[i]=bin.charCodeAt(i);a.src=URL.createObjectURL(new Blob([bytes],{type:"audio/mpeg"}))}).catch(()=>{})});
 </script>
 </body>
 </html>
